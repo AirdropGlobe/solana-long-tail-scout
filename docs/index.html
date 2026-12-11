@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Long Tail Scout</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;
+margin:0;padding:32px 18px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:34px;margin:0 0 6px}
+.sub{color:#9fb0d8;margin-bottom:22px;line-height:1.5}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:260px;padding:13px 15px;border-radius:12px;
+border:1px solid #2b3a66;background:#121a33;color:#fff;font-size:16px}
+button{padding:13px 20px;border:0;border-radius:12px;background:#14f195;
+color:#06281a;font-weight:700;cursor:pointer;font-size:16px}
+button.ghost{background:#1c2a52;color:#dbe6ff}
+.card{background:#121a33;border:1px solid #24335f;border-radius:16px;
+padding:18px;margin:14px 0}
+.score{float:right;background:#14f195;color:#06281a;font-weight:800;
+border-radius:999px;padding:4px 12px}
+.meta{color:#9fb0d8;line-height:1.6}
+.flag{color:#ffb86b}
+.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+footer{color:#7d8fb8;margin-top:26px;line-height:1.6}
+</style></head><body><div class="wrap">
+<h1>Solana Long Tail Scout</h1>
+<p class="sub">An AI research agent that scans the Solana ecosystem on
+CoinGecko, scores long tail tokens on liquidity, momentum, size,
+drawdown and supply, then verifies every shortlisted mint on Solana
+mainnet and quotes it through Jupiter. Read only. Nothing is signed.</p>
+<div class="bar">
+<input id="q" value="find 5 undervalued solana tokens">
+<button onclick="run('live')">Scout live</button>
+<button class="ghost" onclick="run('demo')">Offline demo</button>
+</div>
+<div id="out"></div>
+<footer>Market data by CoinGecko. On chain checks via Solana RPC and
+Jupiter. Research tool only, not financial advice. Hosted snapshot of a live run. Clone the repo and run python3 server.py for fresh live scouts.</footer>
+</div><script>const SNAPSHOT={"query": "find 5 undervalued solana tokens", "mode": "live", "source": "CoinGecko live API", "intent": {"theme": null, "max_mcap": 300000000, "count": 5, "risk": "balanced"}, "steps": ["Plan: scan the Solana ecosystem on CoinGecko, keep market cap under 300M USD, return 5 candidates.", "Fetch: CoinGecko /coins/markets category solana-ecosystem returned 250 rows, plan public.", "Score: 189 tokens scored on liquidity, momentum, size, drawdown and supply. 61 rows excluded as stablecoins, wrapped assets, oversized or off theme.", "Verify: each shortlisted mint was read from Solana RPC and quoted through Jupiter for 0.1 SOL. Read only, nothing signed."], "picks": [{"id": "woo-network", "symbol": "WOO", "name": "WOO", "price_usd": 0.01454509, "market_cap_usd": 26798304, "volume_24h_usd": 32450675, "rank": 559, "score": 82.8, "components": {"liquidity": 82.6, "momentum": 100.0, "size": 95.9, "drawdown": 77.9, "supply": 100.0}, "flags": ["down over 97 percent from all time high"], "why": "daily volume is 121.1 percent of market cap; 7 day momentum is +83.9 percent; price sits 99 percent below the all time high; fully diluted value is 1.0 times market cap.", "solana": {"mint": "Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX", "exists": true, "program": "SPL Token", "decimals": 9, "supply_ui": 2554041.673539963, "slot": 480098597}, "jupiter": {"tradable": true, "out_amount_raw": "383298978404", "price_impact_pct": 0.0, "route": ["Orca V2", "Meteora DLMM"]}}, {"id": "jelly-my-jelly", "symbol": "JELLYJELLY", "name": "Jelly-My-Jelly", "price_usd": 0.053479, "market_cap_usd": 53432156, "volume_24h_usd": 6558545, "rank": 351, "score": 81.0, "components": {"liquidity": 44.5, "momentum": 100.0, "size": 94.0, "drawdown": 90.0, "supply": 100.0}, "flags": [], "why": "daily volume is 12.3 percent of market cap; 7 day momentum is +47.0 percent; price sits 89 percent below the all time high; fully diluted value is 1.0 times market cap.", "solana": {"mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump", "exists": true, "program": "SPL Token", "decimals": 6, "supply_ui": 999965977.677341, "slot": 480098654}, "jupiter": {"tradable": true, "out_amount_raw": "107041587", "price_impact_pct": 0.0, "route": ["Raydium"]}}, {"id": "super-inu-2", "symbol": "SI", "name": "Super Inu", "price_usd": 0.01319401, "market_cap_usd": 13161282, "volume_24h_usd": 1593047, "rank": 890, "score": 77.3, "components": {"liquidity": 44.2, "momentum": 85.2, "size": 85.4, "drawdown": 99.4, "supply": 100.0}, "flags": [], "why": "daily volume is 12.1 percent of market cap; 7 day momentum is -21.5 percent; price sits 81 percent below the all time high; fully diluted value is 1.0 times market cap.", "solana": {"mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP", "exists": true, "program": "Token 2022", "decimals": 6, "supply_ui": 993738539.74581, "slot": 480098707}, "jupiter": {"tradable": true, "out_amount_raw": "430912432", "price_impact_pct": 0.03383881606924735, "route": ["Meteora DLMM"]}}, {"id": "bless-2", "symbol": "BLESS", "name": "Bless", "price_usd": 0.01535015, "market_cap_usd": 28259608, "volume_24h_usd": 7028844, "rank": 539, "score": 74.2, "components": {"liquidity": 55.9, "momentum": 94.2, "size": 96.6, "drawdown": 85.1, "supply": 44.5}, "flags": ["fully diluted value is 5.4 times market cap"], "why": "daily volume is 24.9 percent of market cap; 7 day momentum is +14.9 percent; price sits 93 percent below the all time high; fully diluted value is 5.4 times market cap.", "solana": {"mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S", "exists": true, "program": "SPL Token", "decimals": 9, "supply_ui": 9999959765.526997, "slot": 480098761}, "jupiter": {"tradable": true, "out_amount_raw": "370651004550", "price_impact_pct": 1.0, "route": ["Meteora DLMM"]}}, {"id": "starpower", "symbol": "STAR", "name": "Starpower", "price_usd": 0.03449427, "market_cap_usd": 13907013, "volume_24h_usd": 2787689, "rank": 866, "score": 70.8, "components": {"liquidity": 52.4, "momentum": 54.6, "size": 86.2, "drawdown": 94.0, "supply": 96.1}, "flags": [], "why": "daily volume is 20.1 percent of market cap; 7 day momentum is +19.1 percent; price sits 85 percent below the all time high; fully diluted value is 1.4 times market cap.", "solana": {"mint": "STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs", "exists": true, "program": "SPL Token", "decimals": 8, "supply_ui": 553338913.7722816, "slot": 480098824}, "jupiter": {"tradable": true, "out_amount_raw": "12905592107", "price_impact_pct": 1.0, "route": ["Meteora DAMM v2"]}}], "attribution": "Market data by CoinGecko. On chain checks via Solana RPC and Jupiter.", "disclaimer": "Research tool only. This is not financial advice.", "brief": "Top candidate WOO (WOO) scores 82.8 out of 100. daily volume is 121.1 percent of market cap; 7 day momentum is +83.9 percent; price sits 99 percent below the all time high; fully diluted value is 1.0 times market cap. 5 of 5 mints verified on Solana mainnet and 5 of 5 quoted tradable through Jupiter. 2 candidates carry risk flags. Read the flags before acting on any score."};
+const money=v=>v==null?'n/a':v>=1e9?'$'+(v/1e9).toFixed(2)+'B':
+v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':
+'$'+Number(v).toFixed(4);
+async function run(mode){
+ const q=document.getElementById('q').value;
+ const out=document.getElementById('out');
+ out.innerHTML='<p class="meta">Loading the latest verified scout snapshot.</p>';
+ try{
+  const d=SNAPSHOT;
+  if(d.error){out.innerHTML='<div class="card flag">'+d.error+'</div>';return;}
+  let h='<div class="card"><b>Brief.</b> '+d.brief+
+   '<p class="meta">'+d.steps.join('<br>')+'</p></div>';
+  d.picks.forEach((p,i)=>{
+   h+='<div class="card"><span class="score">'+p.score.toFixed(1)+'</span>'+
+   '<h3>'+(i+1)+'. '+p.name+' ('+p.symbol+')</h3>'+
+   '<p class="meta">Price '+money(p.price_usd)+' · Market cap '+
+   money(p.market_cap_usd)+' · Volume 24h '+money(p.volume_24h_usd)+
+   ' · Rank '+p.rank+'<br>Liquidity '+p.components.liquidity+
+   ' · Momentum '+p.components.momentum+' · Size '+p.components.size+
+   ' · Drawdown '+p.components.drawdown+' · Supply '+p.components.supply+
+   '<br>Why: '+p.why+'</p>';
+   if(p.solana&&p.solana.exists){
+     h+='<p class="meta">Solana verified · '+p.solana.program+
+     ' · decimals '+p.solana.decimals+'<br><span class="mono">'+
+     p.solana.mint+'</span></p>';
+   } else if(p.solana){
+     h+='<p class="flag">Solana not verified. '+(p.solana.error||'')+'</p>';
+   }
+   if(p.jupiter&&p.jupiter.tradable){
+     h+='<p class="meta">Jupiter 0.1 SOL quote ok · price impact '+
+     p.jupiter.price_impact_pct.toFixed(3)+'% · route '+
+     (p.jupiter.route||[]).join(' to ')+'</p>';
+   }
+   (p.flags||[]).forEach(f=>{h+='<p class="flag">Risk flag: '+f+'</p>';});
+   h+='</div>';
+  });
+  out.innerHTML=h;
+ }catch(e){out.innerHTML='<div class="card flag">'+e+'</div>';}
+}
+run('live');
+</script></body></html>
