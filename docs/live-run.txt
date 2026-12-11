@@ -1,0 +1,38 @@
+Captured live run, 11 December 2026, public CoinGecko plan with no key.
+Command: python3 main.py "find 5 undervalued solana tokens"
+
+Solana Long Tail Scout
+Query: find 5 undervalued solana tokens
+Source: CoinGecko live API
+
+Agent steps
+  Plan: scan the Solana ecosystem on CoinGecko, keep market cap under 300M USD, return 5 candidates.
+  Fetch: CoinGecko /coins/markets category solana-ecosystem returned 250 rows, plan public.
+  Score: 189 tokens scored on liquidity, momentum, size, drawdown and supply. 61 rows excluded as stablecoins, wrapped assets, oversized or off theme.
+  Verify: each shortlisted mint was read from Solana RPC and quoted through Jupiter for 0.1 SOL. Read only, nothing signed.
+
+Candidates
+1. WOO (WOO)  score 82.1/100
+   price $0.0145  market cap $26.8M  volume 24h $28.0M  rank 562
+   Solana: mint Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX  SPL Token  decimals 9
+   Jupiter: 0.1 SOL quote ok, price impact 0.000 percent
+2. Jelly-My-Jelly (JELLYJELLY)  score 80.9/100
+   price $0.0535  market cap $53.5M  volume 24h $6.6M  rank 351
+   Solana: mint FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump  SPL Token  decimals 6
+   Jupiter: 0.1 SOL quote ok, price impact 0.005 percent
+3. Super Inu (SI)  score 77.2/100
+   price $0.0133  market cap $13.2M  volume 24h $1.6M  rank 889
+   Solana: mint DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP  Token 2022  decimals 6
+   Jupiter: 0.1 SOL quote ok, price impact 0.011 percent
+4. Bless (BLESS)  score 75.3/100
+   price $0.0154  market cap $28.3M  volume 24h $8.6M  rank 539
+   Solana: mint A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S  SPL Token  decimals 9
+   Jupiter: 0.1 SOL quote ok, price impact 1.000 percent
+   Risk flag: fully diluted value is 5.4 times market cap
+5. Starpower (STAR)  score 70.8/100
+   price $0.0344  market cap $13.9M  volume 24h $2.8M  rank 867
+   Solana: mint STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs  SPL Token  decimals 8
+   Jupiter: 0.1 SOL quote ok, price impact 1.000 percent
+
+Brief: 5 of 5 mints verified on Solana mainnet and 5 of 5 quoted
+tradable through Jupiter. Market data by CoinGecko.
